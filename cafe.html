@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrueBrew Café & Restaurant | Indiranagar</title>
+    <meta name="description" content="TrueBrew Café in Indiranagar. Artisan coffee, all-day breakfast, and comfort food. Where every cup feels like home.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --color-espresso: #3E2723;
+            --color-roast: #4E342E;
+            --color-latte: #D7CCC8;
+            --color-cream: #FFF8E1;
+            --color-white: #FFFFFF;
+            --color-gold: #C5A065;
+            --color-accent: #8D6E63;
+            --color-bg-light: #FDFBF7;
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            
+            --shadow-sm: 0 4px 6px rgba(62, 39, 35, 0.05);
+            --shadow-md: 0 10px 25px rgba(62, 39, 35, 0.1);
+            --shadow-lg: 0 20px 50px rgba(62, 39, 35, 0.15);
+            --shadow-float: 0 30px 60px rgba(62, 39, 35, 0.2);
+            
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-pill: 50px;
+            
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg-light);
+            color: var(--color-espresso);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; object-fit: cover; }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-padding { padding: 6rem 0; }
+        
+        .text-center { text-align: center; }
+        
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-subtitle {
+            color: var(--color-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            display: block;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 14px 32px;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            z-index: 1;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--color-espresso);
+            color: var(--color-cream);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            background-color: var(--color-roast);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--color-espresso);
+            color: var(--color-espresso);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-espresso);
+            color: var(--color-cream);
+            transform: translateY(-5px);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes steam {
+            0% { transform: translateY(0) scale(1); opacity: 0.6; }
+            100% { transform: translateY(-40px) scale(2); opacity: 0; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 248, 225, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-espresso);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { color: var(--color-gold); font-size: 1.5rem; }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--color-gold);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after { width: 100%; }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+            overflow: hidden;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(62, 39, 35, 0.85), rgba(62, 39, 35, 0.6));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--color-white);
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Floating Beans */
+        .floating-element {
+            position: absolute;
+            z-index: 1;
+            opacity: 0.2;
+            filter: brightness(1.5);
+            pointer-events: none;
+        }
+
+        .bean-1 { top: 20%; left: 10%; font-size: 3rem; animation: float 8s infinite 0s; transform: rotate(30deg); }
+        .bean-2 { bottom: 25%; right: 10%; font-size: 2.5rem; animation: float 7s infinite 1s; }
+        .bean-3 { top: 15%; right: 20%; font-size: 2rem; animation: float 9s infinite 2s; }
+
+        /* --- ABOUT --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-img-container {
+            position: relative;
+        }
+
+        .about-img {
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            height: 500px;
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--color-white);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .about-badge h4 { font-size: 2.5rem; color: var(--color-gold); line-height: 1; }
+        .about-badge span { font-weight: 600; font-size: 0.9rem; }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: var(--color-accent);
+        }
+
+        /* --- SIGNATURE HIGHLIGHTS --- */
+        .highlights { background-color: var(--color-cream); }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: var(--color-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-float);
+        }
+
+        .card-img {
+            height: 250px;
+            width: 100%;
+            transition: transform 0.6s ease;
+        }
+
+        .menu-card:hover .card-img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-price {
+            color: var(--color-gold);
+            font-weight: 700;
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+        }
+
+        /* --- FULL MENU (TABBED) --- */
+        .menu-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .menu-tab-btn {
+            padding: 10px 25px;
+            border-radius: 30px;
+            background: transparent;
+            border: 1px solid var(--color-latte);
+            color: var(--color-accent);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .menu-tab-btn.active, .menu-tab-btn:hover {
+            background: var(--color-espresso);
+            color: var(--color-cream);
+            border-color: var(--color-espresso);
+        }
+
+        .menu-category {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .menu-category.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed var(--color-latte);
+            position: relative;
+        }
+
+        .menu-list-info { flex: 1; padding-right: 1rem; }
+
+        .menu-item-name {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-espresso);
+            margin-bottom: 0.2rem;
+        }
+
+        .menu-item-desc {
+            font-size: 0.9rem;
+            color: var(--color-accent);
+            line-height: 1.4;
+        }
+
+        .menu-item-price {
+            font-weight: 700;
+            color: var(--color-gold);
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            white-space: nowrap;
+        }
+
+        /* --- SERVICES --- */
+        .services { background: var(--color-espresso); color: var(--color-white); }
+        .services .section-subtitle { color: var(--color-latte); }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .service-card {
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            background: rgba(255,255,255,0.05);
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+        }
+
+        /* --- REVIEWS --- */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: var(--color-white);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .review-card i {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            color: var(--color-cream);
+            z-index: 0;
+        }
+
+        .review-text {
+            position: relative;
+            z-index: 1;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--color-accent);
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--color-latte);
+        }
+
+        /* --- LOCATION --- */
+        .location-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .map-container iframe { width: 100%; height: 100%; min-height: 400px; border: 0; }
+        
+        .contact-details {
+            background: var(--color-white);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item i {
+            color: var(--color-gold);
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--color-espresso);
+            color: var(--color-latte);
+            padding-top: 4rem;
+            padding-bottom: 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h5 {
+            color: var(--color-white);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links li { margin-bottom: 0.8rem; }
+        .footer-links a:hover { color: var(--color-gold); padding-left: 5px; }
+
+        .social-links { display: flex; gap: 1rem; }
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--color-latte);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .social-btn:hover {
+            background: var(--color-gold);
+            border-color: var(--color-gold);
+            color: var(--color-white);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* --- FLOATING WHATSAPP --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #20b858;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3rem; }
+            .about-grid, .location-wrapper { grid-template-columns: 1fr; }
+            .about-img { height: 350px; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-actions { display: none; }
+            .mobile-toggle { display: block; color: var(--color-white); }
+            .navbar.scrolled .mobile-toggle { color: var(--color-espresso); }
+            
+            /* Mobile Nav Overlay */
+            .mobile-nav-active .nav-links {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: var(--color-espresso);
+                align-items: center;
+                justify-content: center;
+                z-index: 999;
+            }
+            .mobile-nav-active .nav-link { color: var(--color-white); font-size: 1.5rem; }
+            
+            .hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-mug-hot"></i> TrueBrew
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#menu" class="btn btn-primary">Order Online</a>
+            </div>
+            <div class="mobile-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <!-- Floating Elements for Antigravity feel -->
+        <i class="fas fa-coffee-bean floating-element bean-1"></i>
+        <i class="fas fa-mug-hot floating-element bean-2"></i>
+        <i class="fas fa-leaf floating-element bean-3"></i>
+
+        <div class="container hero-content">
+            <h1>Where Every Cup Feels Like Home ☕</h1>
+            <p>Artisan coffee, all-day breakfast, and comfort food in the heart of Indiranagar.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">View Menu</a>
+                <a href="#contact" class="btn btn-outline" style="border-color: #fff; color: #fff;">Reserve Table</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-padding reveal">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img-container">
+                    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?q=80&w=1000&auto=format&fit=crop" alt="Cozy Cafe Interior" class="about-img">
+                    <div class="about-badge">
+                        <h4>4.6</h4>
+                        <div>
+                            <div style="color: gold;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                            <span>800+ Reviews</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <span class="section-subtitle">Our Story</span>
+                    <h2 class="section-title">Cozy Ambience, <br>Freshly Brewed Aroma</h2>
+                    <p>Welcome to TrueBrew, a community-focused café nestled in Indiranagar. We believe in the art of slow living—perfect for work, dates, or just chilling with a book.</p>
+                    <p>Our beans are ethically sourced, and our food is made from scratch daily. Whether you need a quiet corner to work or a vibrant table to catch up with friends, we've saved a spot for you.</p>
+                    
+                    <div class="features" style="margin-top: 2rem; display: flex; gap: 2rem;">
+                        <div><i class="fas fa-wifi" style="color:var(--color-gold); margin-bottom:0.5rem;"></i><br>Free Wi-Fi</div>
+                        <div><i class="fas fa-parking" style="color:var(--color-gold); margin-bottom:0.5rem;"></i><br>Parking</div>
+                        <div><i class="fas fa-dog" style="color:var(--color-gold); margin-bottom:0.5rem;"></i><br>Pet Friendly</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIGNATURE HIGHLIGHTS -->
+    <section class="section-padding highlights reveal">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Chef's Favorites</span>
+                <h2 class="section-title">Signature Menu Highlights</h2>
+            </div>
+            
+            <div class="card-grid" style="margin-top: 3rem;">
+                <!-- Card 1 -->
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=600&auto=format&fit=crop" alt="Croissants" class="card-img">
+                    <div class="card-content">
+                        <div class="card-title">
+                            <h3>Butter Croissants</h3>
+                            <span class="card-price">₹180</span>
+                        </div>
+                        <p style="color:var(--color-accent); font-size:0.9rem;">Flaky, golden-brown pastry baked fresh every morning.</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1608039829572-fa24c4c1ee6f?q=80&w=600&auto=format&fit=crop" alt="Eggs Benedict" class="card-img">
+                    <div class="card-content">
+                        <div class="card-title">
+                            <h3>Eggs Benedict</h3>
+                            <span class="card-price">₹320</span>
+                        </div>
+                        <p style="color:var(--color-accent); font-size:0.9rem;">Poached eggs, ham, and hollandaise on an English muffin. <strong>Bestseller!</strong></p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop" alt="Burger" class="card-img">
+                    <div class="card-content">
+                        <div class="card-title">
+                            <h3>Smash Chicken Burger</h3>
+                            <span class="card-price">₹290</span>
+                        </div>
+                        <p style="color:var(--color-accent); font-size:0.9rem;">Crispy chicken patty, secret sauce, pickles, and brioche bun.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL MENU SECTION (Detaied) -->
+    <section id="menu" class="section-padding reveal">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Explore Taste</span>
+                <h2 class="section-title">The Full Menu</h2>
+                <div style="margin-bottom:2rem;">
+                    <a href="#" style="color:var(--color-gold); font-weight:600;"><i class="fas fa-utensils"></i> Order on Swiggy/Zomato</a>
+                </div>
+            </div>
+
+            <!-- Menu Tabs -->
+            <div class="menu-nav">
+                <button class="menu-tab-btn active" onclick="openMenu(event, 'coffee')">Coffee & Beverages</button>
+                <button class="menu-tab-btn" onclick="openMenu(event, 'breakfast')">All Day Breakfast</button>
+                <button class="menu-tab-btn" onclick="openMenu(event, 'savory')">Savoury & Salads</button>
+                <button class="menu-tab-btn" onclick="openMenu(event, 'burgers')">Burgers & Sandwiches</button>
+                <button class="menu-tab-btn" onclick="openMenu(event, 'dessert')">Desserts</button>
+            </div>
+
+            <!-- Tab Content 1: Coffee -->
+            <div id="coffee" class="menu-category active">
+                <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+                    <div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Espresso</div>
+                                <div class="menu-item-desc">Single origin, rich and bold.</div>
+                            </div>
+                            <div class="menu-item-price">₹120</div>
+                        </div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Cappuccino</div>
+                                <div class="menu-item-desc">Equal parts espresso, steamed milk, and foam.</div>
+                            </div>
+                            <div class="menu-item-price">₹160</div>
+                        </div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Caffè Latte</div>
+                                <div class="menu-item-desc">Smooth espresso with steamed milk.</div>
+                            </div>
+                            <div class="menu-item-price">₹170</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Cold Brew</div>
+                                <div class="menu-item-desc">Slow steeped for 18 hours. Refreshing.</div>
+                            </div>
+                            <div class="menu-item-price">₹190</div>
+                        </div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Cortado</div>
+                                <div class="menu-item-desc">Espresso cut with warm milk.</div>
+                            </div>
+                            <div class="menu-item-price">₹150</div>
+                        </div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Mocha</div>
+                                <div class="menu-item-desc">Espresso, chocolate, and steamed milk.</div>
+                            </div>
+                            <div class="menu-item-price">₹180</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content 2: Breakfast -->
+            <div id="breakfast" class="menu-category">
+                <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+                    <div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Classic Pancakes</div>
+                                <div class="menu-item-desc">Fluffy stack served with maple syrup & butter.</div>
+                            </div>
+                            <div class="menu-item-price">₹240</div>
+                        </div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Eggs Benedict</div>
+                                <div class="menu-item-desc">Our signature dish. Poached eggs & hollandaise.</div>
+                            </div>
+                            <div class="menu-item-price">₹320</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Avocado Toast</div>
+                                <div class="menu-item-desc">Sourdough, smashed avo, chili flakes, lime.</div>
+                            </div>
+                            <div class="menu-item-price">₹290</div>
+                        </div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Waffles</div>
+                                <div class="menu-item-desc">Belgian waffles with choice of berry compote.</div>
+                            </div>
+                            <div class="menu-item-price">₹260</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content 3: Savory -->
+            <div id="savory" class="menu-category">
+                <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+                    <div>
+                        <h4 style="margin-bottom:1rem; color:var(--color-gold);">Starters</h4>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Loaded Nachos</div>
+                                <div class="menu-item-desc">Cheese, jalapeños, salsa, guac.</div>
+                            </div>
+                            <div class="menu-item-price">₹280</div>
+                        </div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Crispy Corn</div>
+                                <div class="menu-item-desc">Spiced corn kernels with herbs.</div>
+                            </div>
+                            <div class="menu-item-price">₹190</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom:1rem; color:var(--color-gold);">Salads</h4>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Caesar Salad</div>
+                                <div class="menu-item-desc">Romaine, croutons, parmesan, dressing.</div>
+                            </div>
+                            <div class="menu-item-price">₹250</div>
+                        </div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Greek Salad</div>
+                                <div class="menu-item-desc">Feta, olives, cucumber, tomatoes.</div>
+                            </div>
+                            <div class="menu-item-price">₹240</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Tab Content 4: Burgers -->
+             <div id="burgers" class="menu-category">
+                <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+                    <div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Smash Chicken Burger</div>
+                                <div class="menu-item-desc">Crispy fillet, house sauce, pickles.</div>
+                            </div>
+                            <div class="menu-item-price">₹290</div>
+                        </div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Veggie Burger</div>
+                                <div class="menu-item-desc">Bean patty, caramelized onions, cheese.</div>
+                            </div>
+                            <div class="menu-item-price">₹260</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Chicken Sandwich</div>
+                                <div class="menu-item-desc">Grilled chicken, mayo, lettuce, brioche.</div>
+                            </div>
+                            <div class="menu-item-price">₹270</div>
+                        </div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Club Sandwich</div>
+                                <div class="menu-item-desc">Double chicken, bacon, egg, triple decker.</div>
+                            </div>
+                            <div class="menu-item-price">₹310</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Tab Content 5: Desserts -->
+             <div id="dessert" class="menu-category">
+                <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+                    <div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Brownie with Ice Cream</div>
+                                <div class="menu-item-desc">Warm fudge brownie, vanilla scoop.</div>
+                            </div>
+                            <div class="menu-item-price">₹200</div>
+                        </div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Cheesecake</div>
+                                <div class="menu-item-desc">Classic NY style with berry coulis.</div>
+                            </div>
+                            <div class="menu-item-price">₹230</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="menu-list-item">
+                            <div class="menu-list-info">
+                                <div class="menu-item-name">Tiramisu</div>
+                                <div class="menu-item-desc">Coffee soaked ladyfingers, mascarpone.</div>
+                            </div>
+                            <div class="menu-item-price">₹240</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section-padding reveal" style="background: var(--color-cream);">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Testimonials</span>
+                <h2 class="section-title">What People Say</h2>
+            </div>
+            <div class="reviews-grid" style="margin-top: 3rem;">
+                <div class="review-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p class="review-text">"Amazing coffee and cozy vibes. Perfect hangout spot for the weekends. The interior is just aesthetic!"</p>
+                    <div class="reviewer">
+                        <img src="https://picsum.photos/seed/user1/50/50" alt="User" class="reviewer-avatar">
+                        <div>
+                            <strong>Priya Sharma</strong><br>
+                            <small style="color:var(--color-gold);">Local Guide</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p class="review-text">"Eggs Benedict is a must try! Honestly the best breakfast I've had in Indiranagar. Highly recommended."</p>
+                    <div class="reviewer">
+                        <img src="https://picsum.photos/seed/user2/50/50" alt="User" class="reviewer-avatar">
+                        <div>
+                            <strong>Rohan Das</strong><br>
+                            <small style="color:var(--color-gold);">Food Blogger</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p class="review-text">"Comfort food + great ambience = perfect combo. I work from here often. Fast Wi-Fi and great cold brew."</p>
+                    <div class="reviewer">
+                        <img src="https://picsum.photos/seed/user3/50/50" alt="User" class="reviewer-avatar">
+                        <div>
+                            <strong>Anjali Verma</strong><br>
+                            <small style="color:var(--color-gold);">Freelancer</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section-padding services reveal">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">For You</span>
+                <h2 class="section-title" style="color: white;">Our Services</h2>
+            </div>
+            <div class="services-grid" style="margin-top: 3rem;">
+                <div class="service-card">
+                    <i class="fas fa-store service-icon"></i>
+                    <h3>Dine-in Experience</h3>
+                    <p style="opacity: 0.8; margin-top: 1rem;">Cozy seating, air-conditioned, and perfect for conversations.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-shopping-bag service-icon"></i>
+                    <h3>Takeaway</h3>
+                    <p style="opacity: 0.8; margin-top: 1rem;">Grab your coffee and bite on the go. Quick packaging available.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-motorcycle service-icon"></i>
+                    <h3>No-contact Delivery</h3>
+                    <p style="opacity: 0.8; margin-top: 1rem;">Order via Swiggy or Zomato for safe delivery to your doorstep.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION & CONTACT -->
+    <section id="contact" class="section-padding reveal">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 3rem;">
+                <span class="section-subtitle">Visit Us</span>
+                <h2 class="section-title">Find TrueBrew</h2>
+            </div>
+            
+            <div class="location-wrapper">
+                <div class="contact-details">
+                    <h3 style="margin-bottom: 2rem; color: var(--color-espresso);">Contact Info</h3>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Address:</strong><br>
+                            3163, Paramahansa Yogananda Road,<br>
+                            Indiranagar, Bengaluru, India
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <strong>Phone:</strong><br>
+                            <a href="tel:+918971154014">+91 89711 54014</a>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Hours:</strong><br>
+                            Open Daily<br>
+                            Closes at 10:00 PM
+                        </div>
+                    </div>
+
+                    <a href="https://maps.google.com" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-directions"></i> Get Directions
+                    </a>
+                </div>
+
+                <div class="map-container">
+                    <!-- Embedded Google Map for Indiranagar -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.0!2d77.64!3d12.97!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU4JzEyLjAiTiA3N8KwMzgnMjQuMCJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="section-padding text-center reveal" style="background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1920&auto=format&fit=crop') fixed no-repeat center/cover; position: relative;">
+        <div style="position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(62, 39, 35, 0.8);"></div>
+        <div style="position: relative; z-index: 2; color: white;">
+            <h2 style="font-size: 3rem; margin-bottom: 1rem;">Ready for a Coffee Break?</h2>
+            <p style="margin-bottom: 2rem; font-size: 1.2rem;">Visit us today for an unforgettable experience.</p>
+            <button class="btn btn-primary" onclick="openReservationModal()">Reserve Your Table</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="color: #fff; margin-bottom: 1rem;">
+                        <i class="fas fa-mug-hot"></i> TrueBrew
+                    </div>
+                    <p style="font-size: 0.9rem; opacity: 0.7;">
+                        Artisan coffee and comfort food in the heart of Bengaluru. 
+                        Brewing happiness one cup at a time.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Follow Us</h5>
+                    <div class="social-links">
+                        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 TrueBrew Café & Restaurant. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/918971154014" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 2. Mobile Menu Toggle
+        function toggleMobileMenu() {
+            document.body.classList.toggle('mobile-nav-active');
+            // Toggle icon
+            const icon = document.querySelector('.mobile-toggle i');
+            if(document.body.classList.contains('mobile-nav-active')){
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+                icon.style.color = '#FFF';
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+                // Check if scrolled to set color back
+                if(window.scrollY > 50) icon.style.color = '#3E2723';
+            }
+        }
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.body.classList.remove('mobile-nav-active');
+                document.querySelector('.mobile-toggle i').classList.remove('fa-times');
+                document.querySelector('.mobile-toggle i').classList.add('fa-bars');
+            });
+        });
+
+        // 3. Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 150;
+
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+
+        // 4. Menu Tabs Logic
+        function openMenu(evt, categoryName) {
+            // Hide all categories
+            const categories = document.getElementsByClassName("menu-category");
+            for (let i = 0; i < categories.length; i++) {
+                categories[i].style.display = "none";
+                categories[i].classList.remove("active");
+            }
+
+            // Remove active class from buttons
+            const tablinks = document.getElementsByClassName("menu-tab-btn");
+            for (let i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+
+            // Show current category and add active class
+            document.getElementById(categoryName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        // 5. Reserve Table Placeholder
+        function openReservationModal() {
+            // Simple interaction feedback
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = "Call +91 89711 54014";
+            btn.style.backgroundColor = "#25d366"; // WhatsApp Green
+            btn.href = "tel:+918971154014";
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.backgroundColor = "";
+                btn.removeAttribute('href');
+            }, 3000);
+        }
+
+    </script>
+</body>
+</html>
